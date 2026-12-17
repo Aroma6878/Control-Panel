@@ -164,7 +164,7 @@ public static class AccountService
                     lookupResult.UnifiedId);
 
                 // Load profile and start sync
-                await App.ProfileSync?.LoadProfileAsync();
+                await App.ProfileSync.LoadProfileAsync();
                 App.ProfileSync?.StartHeartbeat();
 
                 return true;
@@ -196,7 +196,7 @@ public static class AccountService
 
                     App.Logger?.Information("AccountService: Auto-linked {Provider} to {UnifiedId}", provider, linkResult.UnifiedId);
 
-                    await App.ProfileSync?.LoadProfileAsync();
+                    await App.ProfileSync.LoadProfileAsync();
                     App.ProfileSync?.StartHeartbeat();
 
                     return true;
@@ -797,7 +797,7 @@ public static class AccountService
 
                     nameSet = true;
 
-                    await App.ProfileSync?.LoadProfileAsync();
+                    await App.ProfileSync!.LoadProfileAsync();
                     App.ProfileSync?.StartHeartbeat();
                 }
                 else if (result.CanClaim)
@@ -837,7 +837,7 @@ public static class AccountService
                             MessageBox.Show(owner, Loc.Get("account_accounts_linked"), Loc.Get("account_success_title"),
                                 MessageBoxButton.OK, MessageBoxImage.Information);
 
-                            await App.ProfileSync?.LoadProfileAsync();
+                            await App.ProfileSync!.LoadProfileAsync();
                             App.ProfileSync?.StartHeartbeat();
                         }
                         else
