@@ -1224,8 +1224,11 @@ namespace ConditioningControlPanel.Services.AIService
             return $"(Ollama call failed: {ex.Message})";
         }
 
-        private static string DescribeOllamaError(int status, string body, string model)
+        private static string DescribeOllamaError(int status, string? body, string model)
         {
+            // body comes from ReadAsStringAsync through a tuple the compiler can't prove non-null;
+            // normalize once so the parse and the truncate below are both safe.
+            body ??= string.Empty;
             // Try to surface Ollama's structured "error" field.
             try
             {
