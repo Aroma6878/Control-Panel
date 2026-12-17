@@ -133,9 +133,14 @@
     <!-- Hang forensics (ccp-bugs #1189/#1179/#1159/#984). ClrMD reads the managed stacks of a
          PSS snapshot of our OWN process, which is how UiThreadStacks turns "the UI thread has
          been silent for 90s" into named frames inside hang_*.txt. Pinned exactly: this runs in
-         a wedged process and an unattended minor bump is not worth the risk. 3.1.512801 ships a
-         net6.0 lib (clean on net8.0-windows); the 4.x line only carries net10.0/netstandard2.0. -->
-    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="3.1.512801" />
+         a wedged process and an unattended minor bump is not worth the risk. Bumped 3.1.512801 ->
+         4.2.751201 (2026-12-17, deliberate + verified): 3.1.x is the last line that rejects a
+         .NET 10/11 host with "reported a version of 10 which this build of ClrMD does not
+         support", which broke UiThreadStackCaptureTests whenever the test host rolled forward
+         past .NET 8. 4.2.751201 carries netstandard2.0 (clean on net8.0-windows) and was verified
+         to snapshot-and-walk on both .NET 8 and .NET 10; the DataTarget.CreateSnapshotAndAttach /
+         EnumerateStackTrace surface UiThreadStacks uses is unchanged. -->
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="4.2.751201" />
 
     <!-- Logging -->
     <PackageReference Include="Serilog" Version="3.1.1" />
