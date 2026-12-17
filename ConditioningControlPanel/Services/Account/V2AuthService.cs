@@ -284,9 +284,9 @@ namespace ConditioningControlPanel.Services
 
                 var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
                 var response = await _http.PostAsync($"{SERVER_URL}/v2/auth/discord", content);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] Discord auth response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] Discord auth response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -327,9 +327,9 @@ namespace ConditioningControlPanel.Services
 
                 var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
                 var response = await _http.PostAsync($"{SERVER_URL}/v2/auth/patreon", content);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] Patreon auth response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] Patreon auth response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -372,9 +372,9 @@ namespace ConditioningControlPanel.Services
 
                 var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
                 var response = await _http.PostAsync($"{SERVER_URL}/v2/auth/substar", content);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] SubscribeStar auth response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] SubscribeStar auth response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -410,9 +410,9 @@ namespace ConditioningControlPanel.Services
 
                 var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
                 var response = await _http.PostAsync($"{SERVER_URL}/v2/auth/register", content);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] Register response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] Register response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -447,9 +447,9 @@ namespace ConditioningControlPanel.Services
 
                 var content = new StringContent(payload.ToString(), Encoding.UTF8, "application/json");
                 var response = await _http.PostAsync($"{SERVER_URL}/v2/auth/login", content);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] Login response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] Login response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -492,9 +492,9 @@ namespace ConditioningControlPanel.Services
                 };
                 AddAuthHeader(request);
                 var response = await _http.SendAsync(request);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
-                Log.Debug("[V2Auth] Link response ({Bytes} bytes)", json?.Length ?? 0);
+                Log.Debug("[V2Auth] Link response ({Bytes} bytes)", json.Length);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -724,7 +724,7 @@ namespace ConditioningControlPanel.Services
                 };
                 AddAuthHeader(request);
                 var response = await _http.SendAsync(request);
-                var json = await response.Content.ReadAsStringAsync();
+                var json = await response.Content.ReadAsStringAsync() ?? string.Empty;
 
                 if (!response.IsSuccessStatusCode)
                 {
