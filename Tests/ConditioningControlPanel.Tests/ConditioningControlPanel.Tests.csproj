@@ -11,6 +11,14 @@
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <WindowsSdkPackageVersion>10.0.26100.84</WindowsSdkPackageVersion>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!--
+      The app csproj is SelfContained + win-x64; this project sets a RID but NOT SelfContained.
+      The .NET 10 SDK rejects that combination with NETSDK1151 (the .NET 8 SDK allowed it), so a
+      plain `dotnet build` failed on any machine with SDK 10+ unless CI passed
+      -p:ValidateExecutableReferencesMatchSelfContained=false on the command line. Setting it here
+      makes the solution build clean everywhere without the flag; the shipped app is unchanged.
+    -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
