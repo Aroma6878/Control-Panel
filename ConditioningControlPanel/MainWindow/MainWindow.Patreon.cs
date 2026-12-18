@@ -1045,7 +1045,7 @@ namespace ConditioningControlPanel
                 }
 
                 // Refresh profile viewer to show/hide DM button
-                if (DiscordTab.ProfileCardWrapper?.Visibility == Visibility.Visible)
+                if (DiscordTab!.ProfileCardWrapper?.Visibility == Visibility.Visible)
                 {
                     // Update the Discord button visibility based on new setting
                     if (DiscordTab.BtnProfileDiscord != null)
@@ -1942,7 +1942,7 @@ namespace ConditioningControlPanel
 
             if (dialog.ShowDialog() == true)
             {
-                App.Settings.Save();
+                App.Settings!.Save();
             }
         }
 
@@ -2085,7 +2085,7 @@ namespace ConditioningControlPanel
 
             s.AllowAiToControlEffects = on;
             if (CompanionTab.EffectPermsPanel != null) CompanionTab.EffectPermsPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-            App.Settings.Save();
+            App.Settings!.Save();
         }
 
         internal void ChkAllowEffect_Changed(object sender, RoutedEventArgs e)
@@ -2108,7 +2108,7 @@ namespace ConditioningControlPanel
                 case "Haptic":      s.AllowAiHaptic = on; break;
                 case "GetBackToMe": s.AllowAiGetBackToMe = on; break;
             }
-            App.Settings.Save();
+            App.Settings!.Save();
         }
 
         internal void SliderMaxHapticIntensity_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
@@ -2119,7 +2119,7 @@ namespace ConditioningControlPanel
             s.MaxAiHapticIntensity = CompanionTab.SliderMaxHapticIntensity.Value;
             if (CompanionTab.TxtMaxHapticIntensity != null)
                 CompanionTab.TxtMaxHapticIntensity.Text = $"{(int)(CompanionTab.SliderMaxHapticIntensity.Value * 100)}%";
-            App.Settings.Save();
+            App.Settings!.Save();
         }
 
         /// <summary>
@@ -2489,7 +2489,7 @@ namespace ConditioningControlPanel
             {
                 CompanionTab.BtnRefreshPrompts.IsEnabled = false;
                 CompanionTab.BtnRefreshPrompts.Content = "...";
-                await App.CommunityPrompts?.GetAvailablePromptsAsync(forceRefresh: true);
+                await App.CommunityPrompts!.GetAvailablePromptsAsync(forceRefresh: true);
                 UpdateCommunityPromptsUI();
             }
             catch (Exception ex)
@@ -2514,7 +2514,7 @@ namespace ConditioningControlPanel
             try
             {
                 // Fetch available prompts
-                var available = await App.CommunityPrompts?.GetAvailablePromptsAsync();
+                var available = await App.CommunityPrompts!.GetAvailablePromptsAsync();
                 if (available == null || available.Count == 0)
                 {
                     ShowStyledDialog(Loc.Get("title_community_prompts"), Loc.Get("msg_no_community_prompts"), Loc.Get("btn_ok"), "");
@@ -2547,7 +2547,7 @@ namespace ConditioningControlPanel
                 var result = ShowStyledDialog(Loc.Get("title_browse_community_prompts"), message, Loc.Get("btn_install"), Loc.Get("btn_cancel"));
                 if (result && notInstalled.Count > 0)
                 {
-                    var prompt = await App.CommunityPrompts?.InstallPromptAsync(notInstalled[0].Id);
+                    var prompt = await App.CommunityPrompts!.InstallPromptAsync(notInstalled[0].Id);
                     if (prompt != null)
                     {
                         ShowStyledDialog(Loc.Get("title_installed"), Loc.GetF("msg_prompt_installed", prompt.Name), Loc.Get("btn_ok"), "");
@@ -2617,7 +2617,7 @@ namespace ConditioningControlPanel
 
                 if (dialog.ShowDialog() == true)
                 {
-                    await App.CommunityPrompts?.SavePromptToFileAsync(prompt, dialog.FileName);
+                    await App.CommunityPrompts!.SavePromptToFileAsync(prompt, dialog.FileName);
                     ShowStyledDialog(Loc.Get("title_exported"), Loc.GetF("msg_prompt_exported", dialog.FileName), Loc.Get("btn_ok"), "");
                 }
             }
