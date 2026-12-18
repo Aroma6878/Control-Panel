@@ -100,7 +100,7 @@ public static class AccountService
                     // Show error and logout this provider - we don't allow conflicting accounts
                     MessageBox.Show(
                         owner,
-                        Loc.GetF("account_conflict_different_profile", provider, lookupResult.DisplayName, existingDisplayName, otherProvider),
+                        Loc.GetF("account_conflict_different_profile", provider, lookupResult.DisplayName!, existingDisplayName!, otherProvider),
                         Loc.Get("account_cannot_link_title"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
@@ -356,7 +356,7 @@ public static class AccountService
                         App.Settings?.Current?.UserDisplayName, currentUnifiedId, otherProvider);
 
                     MessageBox.Show(owner,
-                        Loc.GetF("account_conflict_v2", provider, authResponse.User.DisplayName, App.Settings?.Current?.UserDisplayName, otherProvider),
+                        Loc.GetF("account_conflict_v2", provider, authResponse.User.DisplayName!, App.Settings?.Current?.UserDisplayName!, otherProvider),
                         Loc.Get("account_conflict_title"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
