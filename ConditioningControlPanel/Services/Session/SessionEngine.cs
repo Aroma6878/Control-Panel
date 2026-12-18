@@ -171,7 +171,7 @@ namespace ConditioningControlPanel.Services
             Active = this;
             // Breadcrumb for the hang report: names the session (and, for a program day, which day
             // via HangContext's passive program probe) that was live when the UI thread died.
-            HangContext.Enter("session:" + (session?.Name ?? "?"));
+            HangContext.Enter("session:" + session.Name);
             _stepFailures.Clear();
             _isPaused = false;
             _pauseCount = 0;
@@ -231,7 +231,7 @@ namespace ConditioningControlPanel.Services
             {
                 if (session.Settings.MindWipeStartMinute == 0)
                 {
-                    App.MindWipe.Volume = session.Settings.MindWipeVolume / 100.0;
+                    App.MindWipe!.Volume = session.Settings.MindWipeVolume / 100.0;
                     App.MindWipe.StartSession(session.Settings.MindWipeBaseMultiplier);
                 }
                 else
@@ -239,7 +239,7 @@ namespace ConditioningControlPanel.Services
                     var mw = session.Settings;
                     DeferFeatureStart("mind wipe", mw.MindWipeStartMinute, () =>
                     {
-                        App.MindWipe.Volume = mw.MindWipeVolume / 100.0;
+                        App.MindWipe!.Volume = mw.MindWipeVolume / 100.0;
                         App.MindWipe.StartSession(mw.MindWipeBaseMultiplier);
                     });
                 }
@@ -270,7 +270,7 @@ namespace ConditioningControlPanel.Services
             {
                 App.EmiDesk?.Fire("sessionStarted", new
                 {
-                    target = session.Name?.ToLowerInvariant(),
+                    target = session.Name.ToLowerInvariant(),
                     minutes = (int)session.DurationMinutes,
                 });
             }
@@ -869,7 +869,7 @@ namespace ConditioningControlPanel.Services
                     var rampSteps = (int)(timeSinceBubbleStart / 5);
                     var currentBubbleFreq = settings.BubblesFrequency + rampSteps;
 
-                    if (App.Settings.Current.BubblesFrequency != currentBubbleFreq)
+                    if (App.Settings!.Current!.BubblesFrequency != currentBubbleFreq)
                     {
                         App.Settings.Current.BubblesFrequency = currentBubbleFreq;
                         App.Bubbles?.RefreshFrequency();
