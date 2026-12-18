@@ -1867,7 +1867,7 @@ namespace ConditioningControlPanel.Services
                 App.Logger?.Debug("VideoService: failed to subscribe to PowerModeChanged — {Error}", ex.Message);
             }
 
-            App.Logger.Information("VideoService started");
+            App.Logger!.Information("VideoService started");
         }
 
         public void Stop()
@@ -3278,7 +3278,7 @@ namespace ConditioningControlPanel.Services
             // Duck other apps. Record that we took a duck ref so CloseAll releases exactly one
             // matching Unduck on teardown — otherwise a retry/troll "watch again" loop ducks again
             // each pass and only Cleanup unducks once, leaking the ref count (#526).
-            if (App.Settings.Current.AudioDuckingEnabled)
+            if (App.Settings!.Current.AudioDuckingEnabled)
             {
                 App.Audio?.Duck(App.Settings.Current.DuckingLevel);
                 _didDuck = true;
@@ -3472,7 +3472,7 @@ namespace ConditioningControlPanel.Services
                                     _windows.Add(win);
                                 }
                             }
-                            else if (App.Settings.Current.DualMonitorEnabled && secondaries.Count > 0)
+                            else if (App.Settings!.Current.DualMonitorEnabled && secondaries.Count > 0)
                             {
                                 App.Logger?.Information("Skipping {N} secondary video decoder(s) on {Total} monitors to avoid lag (#389); enable 'Fill all monitors with video' to override.",
                                     secondaries.Count, allScreens.Count);
@@ -3485,7 +3485,7 @@ namespace ConditioningControlPanel.Services
                             _fallbackMedia = primaryMedia;
                             _windows.Add(primaryWin);
 
-                            if (App.Settings.Current.DualMonitorEnabled)
+                            if (App.Settings!.Current.DualMonitorEnabled)
                             {
                                 foreach (var scr in secondaries)
                                 {
@@ -3498,7 +3498,7 @@ namespace ConditioningControlPanel.Services
                         }
 
                         App.Logger?.Information("VideoService: Created {Count} video windows (DualMonitor={Enabled})",
-                            _windows.Count, App.Settings.Current.DualMonitorEnabled);
+                            _windows.Count, App.Settings!.Current.DualMonitorEnabled);
 
                         // A video that fires mid-chaos-run must never grab z-order back from the
                         // run's bubbles/HUD. Mark every video window WS_EX_NOACTIVATE so Windows
@@ -3525,7 +3525,7 @@ namespace ConditioningControlPanel.Services
                         if (Video.VideoFlashRule.ClearsBubbles(floating: IsFloating)) App.Bubbles?.PauseAndClear();
                         VideoDiag.Log("VIDEO", $"bubbles paused +{showSw.ElapsedMilliseconds}ms");
 
-                        if (Video.MandatoryVideoPresentation.AttentionChecksApply(App.Settings.Current.AttentionChecksEnabled, IsFloating))
+                        if (Video.MandatoryVideoPresentation.AttentionChecksApply(App.Settings!.Current.AttentionChecksEnabled, IsFloating))
                         {
                             SetupAttention();
                             VideoDiag.Log("VIDEO", $"attention checks armed +{showSw.ElapsedMilliseconds}ms");
@@ -5981,7 +5981,7 @@ namespace ConditioningControlPanel.Services
                     if (screen == null) continue;
 
                     IAttentionTarget? target = null;
-                    target = CreateAttentionTarget(text, screen,
+                    target = CreateAttentionTarget(text!, screen,
                         settings.AttentionSize, style, () =>
                     {
                         // Only count as a hit once per spawn (user clicked any target from this batch)
@@ -6211,7 +6211,7 @@ namespace ConditioningControlPanel.Services
             if (Video.MandatoryVideoPresentation.AttentionChecksApply(settings.AttentionChecksEnabled, IsFloating) && judged > 0)
             {
                 bool passed = Video.AttentionSchedule.Passed(_hits, judged);
-                App.Logger.Information("Attention result: {Hits}/{Judged} ({Spawned} spawned, {CutShort} cut short by the end, {Total} scheduled) = {Result}",
+                App.Logger!.Information("Attention result: {Hits}/{Judged} ({Spawned} spawned, {CutShort} cut short by the end, {Total} scheduled) = {Result}",
                     _hits, judged, _spawned, cutShort, _total, passed ? "PASS" : "FAIL");
 
                 if (passed)
