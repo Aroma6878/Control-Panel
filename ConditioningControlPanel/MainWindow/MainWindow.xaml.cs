@@ -952,7 +952,7 @@ namespace ConditioningControlPanel
             {
                 Dispatcher.BeginInvoke(() =>
                 {
-                    App.Settings.Current.PanicKey = key.ToString();
+                    App.Settings!.Current.PanicKey = key.ToString();
                     _isCapturingPanicKey = false;
                     UpdatePanicKeyButton();
                     App.Logger?.Information("Panic key changed to: {Key}", key);
@@ -972,12 +972,12 @@ namespace ConditioningControlPanel
             {
                 Dispatcher.BeginInvoke(() =>
                 {
-                    App.Settings.Current.PauseKey = key == Key.Escape ? "" : key.ToString();
+                    App.Settings!.Current.PauseKey = key == Key.Escape ? "" : key.ToString();
                     _isCapturingPauseKey = false;
                     UpdatePauseKeyButton();
                     App.Settings?.Save();
                     App.Logger?.Information("Pause key changed to: {Key}",
-                        string.IsNullOrEmpty(App.Settings.Current.PauseKey) ? "(unbound)" : App.Settings.Current.PauseKey);
+                        string.IsNullOrEmpty(App.Settings!.Current.PauseKey) ? "(unbound)" : App.Settings!.Current.PauseKey);
                     // The pause key rides the same modifier-blind hook as panic, so it is in the
                     // Quick Recal clash set too: re-evaluate the chord exactly as the panic rebind does.
                     ApplyGlobalQuickRecalHotkey();
@@ -986,7 +986,7 @@ namespace ConditioningControlPanel
             }
             
             // Check if panic key is enabled and pressed
-            var settings = App.Settings.Current;
+            var settings = App.Settings!.Current;
             // A held panic key is ONE press, leashed or not: its repeats are swallowed here, or two of
             // them would quit the app (bug hunt 2026-09-29, DESK-5). While leashed, five seconds of it
             // asks to cut. Every down comes through here first, a press a surface takes included.
@@ -3929,16 +3929,16 @@ namespace ConditioningControlPanel
 
             // Initialize pop quiz UI from settings
             if (GradedIntakeTab.ChkPopQuizEnabled != null)
-                GradedIntakeTab.ChkPopQuizEnabled.IsChecked = App.Settings.Current.PopQuizEnabled;
+                GradedIntakeTab.ChkPopQuizEnabled.IsChecked = App.Settings!.Current.PopQuizEnabled;
             if (GradedIntakeTab.SliderPopQuizFrequency != null)
             {
-                GradedIntakeTab.SliderPopQuizFrequency.Value = App.Settings.Current.PopQuizFrequency;
+                GradedIntakeTab.SliderPopQuizFrequency.Value = App.Settings!.Current.PopQuizFrequency;
                 if (GradedIntakeTab.TxtPopQuizFrequency != null)
-                    GradedIntakeTab.TxtPopQuizFrequency.Text = $"{App.Settings.Current.PopQuizFrequency}/session hr";
+                    GradedIntakeTab.TxtPopQuizFrequency.Text = $"{App.Settings!.Current.PopQuizFrequency}/session hr";
             }
 
             // Handle start minimized (to tray) - delay briefly to let window render properly first
-            if (App.Settings.Current.StartMinimized)
+            if (App.Settings!.Current.StartMinimized)
             {
                 // Let the window fully render before minimizing to avoid black window artifacts
                 await Task.Delay(100);
