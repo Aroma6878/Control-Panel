@@ -893,7 +893,7 @@ namespace ConditioningControlPanel.Views.Deeper
 
                 // Flag the page so dblclick / click-pair handlers fire even
                 // when HTML5 fullscreen state was lost during reparent.
-                try { _ = BrowserPreview.CoreWebView2.ExecuteScriptAsync("window._ccpForcedFs = true;"); }
+                try { _ = BrowserPreview?.CoreWebView2?.ExecuteScriptAsync("window._ccpForcedFs = true;"); }
                 catch (Exception ex) { Diag.Swallowed(ex); }
 
                 // Commit state only after reparent is fully in place.
@@ -3135,13 +3135,14 @@ namespace ConditioningControlPanel.Views.Deeper
         private void CmbTriggerType_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_suppressRuleSync || _selectedRule == null) return;
+            EnhancementRule rule = _selectedRule;
             // Combo items are now ComboBoxItem with Content=friendly name and
             // Tag=raw type; old code that read SelectedItem as string broke.
             var picked = (CmbTriggerType.SelectedItem as ComboBoxItem)?.Tag as string;
             if (string.IsNullOrEmpty(picked)) return;
-            if (_selectedRule.Trigger?.Type == picked) return;
+            if (rule.Trigger?.Type == picked) return;
 
-            _selectedRule.Trigger = picked switch
+            rule.Trigger = picked switch
             {
                 TriggerTypes.GazeTarget    => new GazeTargetTrigger(),
                 TriggerTypes.GazeAvoid     => new GazeAvoidTrigger(),
@@ -3151,7 +3152,7 @@ namespace ConditioningControlPanel.Views.Deeper
                 TriggerTypes.TimeReached   => new TimeReachedTrigger { Time = Math.Max(0, _currentSeconds) },
                 TriggerTypes.RegionEntered => new RegionEnteredTrigger(),
                 TriggerTypes.RegionExited  => new RegionExitedTrigger(),
-                _                          => _selectedRule.Trigger
+                _                          => rule.Trigger!
             };
             EndGazePick(commit: false);
             BuildTriggerFields();
@@ -3164,11 +3165,12 @@ namespace ConditioningControlPanel.Views.Deeper
         private void CmbActionType_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_suppressRuleSync || _selectedRule == null) return;
+            EnhancementRule rule = _selectedRule;
             var picked = (CmbActionType.SelectedItem as ComboBoxItem)?.Tag as string;
             if (string.IsNullOrEmpty(picked)) return;
-            if (_selectedRule.Action?.Type == picked) return;
+            if (rule.Action?.Type == picked) return;
 
-            _selectedRule.Action = picked switch
+            rule.Action = picked switch
             {
                 ActionTypes.NoOp          => new NoOpEnhancementAction(),
                 // Default the jump target to the playhead, mirroring TimeReachedTrigger.
@@ -3180,7 +3182,7 @@ namespace ConditioningControlPanel.Views.Deeper
                 ActionTypes.TriggerEffect => new TriggerEffectAction { EffectType = EffectTypes.Haptic, PatternName = "Pulse" },
                 ActionTypes.ScreenShake   => new ScreenShakeAction(),
                 ActionTypes.SetIntensity  => new SetIntensityAction(),
-                _                         => _selectedRule.Action
+                _                         => rule.Action!
             };
             BuildActionFields();
             MarkDirty();
@@ -4562,7 +4564,7 @@ namespace ConditioningControlPanel.Views.Deeper
             // Fall back to the picker when the source is a URL, missing on disk,
             // or a format the bundler can't write into (e.g. webm/mkv).
             string? sourcePath = null;
-            var currentSrc = _enhancement?.MediaSource ?? "";
+            var currentSrc = _enhancement.MediaSource;
             var srcIsUrl = currentSrc.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
                         || currentSrc.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
             if (!srcIsUrl && EnhancementMediaBundler.IsSupportedExtension(currentSrc))

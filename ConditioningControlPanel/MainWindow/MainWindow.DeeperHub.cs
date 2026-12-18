@@ -196,7 +196,7 @@ namespace ConditioningControlPanel
         private DeeperLibraryRowVm BuildRowVm(EnhancementLibraryEntry e)
         {
             var (mediaLabel, mediaGlyph, mediaBrushKey) = ResolveMediaSourceDisplay(e.MediaSource);
-            var mediaTooltip = mediaGlyph == "⚠" ? Loc.Get("deeper_hub_tip_media_missing") : (mediaLabel ?? "");
+            var mediaTooltip = mediaGlyph == "⚠" ? Loc.Get("deeper_hub_tip_media_missing") : mediaLabel;
 
             var typeBadgeBgKey = e.MediaType == MediaTypes.Audio
                 ? "DeeperHubAudioBadgeBgBrush"

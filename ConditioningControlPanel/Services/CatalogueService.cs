@@ -303,8 +303,9 @@ namespace ConditioningControlPanel.Services
 
                 if (parsed[arrayKey] is not JArray arr)
                 {
-                    arr = parsed.Properties().Select(p => p.Value).OfType<JArray>().FirstOrDefault();
-                    if (arr == null) return null;
+                    var fallback = parsed.Properties().Select(p => p.Value).OfType<JArray>().FirstOrDefault();
+                    if (fallback == null) return null;
+                    arr = fallback;
                 }
 
                 var map = new Dictionary<string, string>(StringComparer.Ordinal);

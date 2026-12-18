@@ -139,7 +139,7 @@ namespace ConditioningControlPanel.Services.Commands
                         App.Logger?.Information("MediaCommand: video already playing — skipping {Path}", fullPath);
                         return false;
                     }
-                    App.Video.PlaySpecificVideo(fullPath, false);
+                    App.Video.PlaySpecificVideo(fullPath!, false);
                     return true;
                 }));
             }

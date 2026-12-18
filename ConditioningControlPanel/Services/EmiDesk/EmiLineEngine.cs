@@ -516,7 +516,7 @@ public sealed class EmiLineEngine
         if (file?.Moments == null) return null;
 
         // 1. unknown / deferred
-        if (file.Deferred.Contains(momentId, StringComparer.Ordinal))
+        if (file.Deferred!.Contains(momentId, StringComparer.Ordinal))
         {
             LogOnce("deferred:" + momentId, "[EmiDesk] moment {Moment} is deferred in the lines file, ignored", momentId);
             return null;
@@ -1033,7 +1033,7 @@ public sealed class EmiLineEngine
         {
             if (a?.Id == null || a.Moment == null) continue;
             if (!string.Equals(a.Moment, momentId, StringComparison.Ordinal)) continue;
-            if (file.Deferred.Contains(a.Moment, StringComparer.Ordinal)) continue;
+            if (file.Deferred!.Contains(a.Moment, StringComparer.Ordinal)) continue;
             if (a.Spice > ceiling) continue;
             if (a.Chips == null || a.Chips.Count != 2) continue;
             if (a.When != null && !a.When.All(g => GatePasses(g, ctx))) continue;

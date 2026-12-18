@@ -329,7 +329,7 @@ namespace ConditioningControlPanel.Services
                 // Haptic triggers 250ms before visual appears
                 Task.Delay(50).ContinueWith(_ =>
                 {
-                    _ = App.Haptics?.TriggerSubliminalPatternAsync(text);
+                    _ = App.Haptics.TriggerSubliminalPatternAsync(text);
                     Task.Delay(250).ContinueWith(__ =>
                     {
                         DispatcherHelper.RunOnUI(() => ShowSubliminalVisuals(text, restCard: restCard));
@@ -404,7 +404,7 @@ namespace ConditioningControlPanel.Services
                 // Haptic triggers 250ms before visual appears
                 Task.Delay(50).ContinueWith(_ =>
                 {
-                    _ = App.Haptics?.TriggerSubliminalPatternAsync(text);
+                    _ = App.Haptics.TriggerSubliminalPatternAsync(text);
                     Task.Delay(250).ContinueWith(__ =>
                     {
                         DispatcherHelper.RunOnUI(() => ShowSubliminalVisuals(text));
@@ -494,7 +494,7 @@ namespace ConditioningControlPanel.Services
                 // Haptic triggers 250ms before visual appears
                 Task.Delay(50).ContinueWith(_ =>
                 {
-                    _ = App.Haptics?.TriggerSubliminalPatternAsync(resetText);
+                    _ = App.Haptics.TriggerSubliminalPatternAsync(resetText);
                     Task.Delay(250).ContinueWith(__ =>
                     {
                         DispatcherHelper.RunOnUI(() => ShowSubliminalVisuals(resetText));

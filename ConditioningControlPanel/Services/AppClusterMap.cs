@@ -27,8 +27,8 @@ namespace ConditioningControlPanel.Services
         public const string FileName = "app_clusters.json";
 
         // id -> lowercased title substrings. Insertion order is irrelevant (longest match wins).
-        private static Dictionary<string, string[]> _clusters = DefaultClusters;
-        private static Dictionary<string, string[]> _apps = DefaultApps;
+        private static Dictionary<string, string[]> _clusters = DefaultClusters!;
+        private static Dictionary<string, string[]> _apps = DefaultApps!;
         private static bool _loaded;
 
         private static string FilePath =>

@@ -1974,7 +1974,7 @@ namespace ConditioningControlPanel
                 var notePath = System.IO.Path.Combine(
                     AppDomain.CurrentDomain.BaseDirectory, "Resources", "sounds", "note_newyear.wav");
                 if (App.AvatarWindow?.PlayNoteClip(notePath) == true)
-                    App.Settings.Current.NewYearNoteReactionSeen = true;
+                    App.Settings!.Current!.NewYearNoteReactionSeen = true;
             }
 
             var easterEggWindow = new EasterEggWindow(readerCount);
@@ -2343,7 +2343,7 @@ namespace ConditioningControlPanel
                                     if (!string.IsNullOrEmpty(packId))
                                     {
                                         // Ensure settings collections exist
-                                        App.Settings.Current.InstalledPackIds ??= new List<string>();
+                                        App.Settings!.Current!.InstalledPackIds ??= new List<string>();
                                         App.Settings.Current.PackGuidMap ??= new Dictionary<string, string>();
                                         App.Settings.Current.ActivePackIds ??= new List<string>();
 
@@ -2388,8 +2388,8 @@ namespace ConditioningControlPanel
                 }
 
                 // Save to settings
-                App.Settings.Current.CustomAssetsPath = selectedPath;
-                App.Settings.Save();
+                App.Settings!.Current!.CustomAssetsPath = selectedPath;
+                App.Settings!.Save();
 
                 // Refresh all services to use new path
                 App.Flash?.RefreshImagesPath();

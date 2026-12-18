@@ -1335,7 +1335,7 @@ namespace ConditioningControlPanel.Services
                 }
 
                 App.Logger?.Warning("Boot heal (#293): local looked like defaults (Level {LL}, {LX} XP) but server has Level {SL}, {SX} XP — adopting server profile via read-only fetch (no upload).",
-                    settings.PlayerLevel, (int)localTotalXp, user.Level, user.Xp);
+                    settings!.PlayerLevel, (int)localTotalXp, user.Level, user.Xp);
 
                 v2Auth.ApplyUserDataToSettings(user); // take-higher; cannot lower a legit local
                 App.Settings?.Save();
@@ -2002,7 +2002,7 @@ namespace ConditioningControlPanel.Services
                     // Check for server-side flags in V2 sync response
                     try
                     {
-                        var v2Result = JsonConvert.DeserializeObject<V2SyncResponse>(v2Json);
+                        var v2Result = JsonConvert.DeserializeObject<V2SyncResponse>(v2Json ?? "");
                         App.Logger?.Debug(
                             "V2 Sync response: ok={Success} sp={SkillPoints} skills={SkillCount} xp={TotalXp} mins={Minutes} cosmetics={HasCosmetics} webXp={HasWebXp}",
                             v2Result?.Success, v2Result?.SkillPoints, v2Result?.UnlockedSkills?.Count ?? 0,
@@ -2066,8 +2066,8 @@ namespace ConditioningControlPanel.Services
                         // below applies the authoritative post-rollover list instead).
                         if (v2Result?.UnlockedSkills != null && v2Result.UnlockedSkills.Count > 0 && v2Result?.LevelReset != true)
                         {
-                            var localSkills = settings.UnlockedSkills ?? new List<string>();
-                            var skillsToAdd = v2Result.UnlockedSkills.Except(localSkills).ToList();
+                            var localSkills = settings!.UnlockedSkills ?? new List<string>();
+                            var skillsToAdd = v2Result!.UnlockedSkills.Except(localSkills).ToList();
                             if (skillsToAdd.Count > 0)
                             {
                                 App.Logger?.Information("V2 Sync: Adding {Count} unlocked skills from server: {Skills}",
@@ -4160,7 +4160,7 @@ namespace ConditioningControlPanel.Services
                     unified_id = unifiedId,
                     skill_id = skillId,
                     // Send local points so server can reconcile (bubble pop points may not be synced yet)
-                    skill_points = settings.SkillPoints
+                    skill_points = settings!.SkillPoints
                 });
                 var request = new HttpRequestMessage(HttpMethod.Post, $"{ProxyBaseUrl}/v2/user/purchase-skill");
                 AddAuthHeader(request);

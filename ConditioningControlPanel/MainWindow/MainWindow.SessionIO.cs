@@ -1933,7 +1933,7 @@ namespace ConditioningControlPanel
 
                         if (dialog.ShowDialog() == true)
                         {
-                            _sessionManager.AddNewSession(editedSession, dialog.FileName);
+                            _sessionManager!.AddNewSession(editedSession, dialog.FileName);
                             MessageBox.Show(Loc.Get("msg_built_in_session_saved_as_a_new_custom_sessio"), Loc.Get("title_success"), MessageBoxButton.OK, MessageBoxImage.Information);
                         }
                     }
@@ -1943,8 +1943,8 @@ namespace ConditioningControlPanel
                         editedSession.Id = session.Id;
                         editedSession.Source = session.Source;
                         editedSession.SourceFilePath = session.SourceFilePath;
-                        _sessionManager.UpdateCustomSession(editedSession);
-                        
+                        _sessionManager!.UpdateCustomSession(editedSession);
+
                         SelectSession(editedSession);
                         ShowDropZoneStatus($"Session updated: {editedSession.Name}", isError: false);
                     }
@@ -2239,7 +2239,7 @@ namespace ConditioningControlPanel
                 if (dialog.ShowDialog() == true)
                 {
                     if (_sessionManager == null) InitializeSessionManager();
-                    _sessionManager.AddNewSession(session, dialog.FileName);
+                    _sessionManager!.AddNewSession(session, dialog.FileName);
 
                     // The OnSessionAdded event will handle UI updates
                     MessageBox.Show(Loc.Get("msg_new_session_saved"), Loc.Get("title_success"), MessageBoxButton.OK, MessageBoxImage.Information);

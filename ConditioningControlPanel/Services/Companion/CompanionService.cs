@@ -320,7 +320,7 @@ namespace ConditioningControlPanel.Services
             // Fire XP awarded event for UI updates
             XPAwarded?.Invoke(this, (companionId, finalAmount, modifier));
 
-            App.Settings.Save();
+            App.Settings!.Save();
         }
 
         /// <summary>

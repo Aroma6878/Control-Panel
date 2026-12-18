@@ -120,7 +120,7 @@ namespace ConditioningControlPanel.Controls
                 s.IsStatusBarEnabled = false;
                 s.AreBrowserAcceleratorKeysEnabled = false;
                 s.IsWebMessageEnabled = false;
-                _web.ZoomFactor = 0.5;
+                _web!.ZoomFactor = 0.5;
                 core.NavigationStarting += (_, e) => { if (!AllowsTopLevel(e.Uri)) e.Cancel = true; };
                 core.NewWindowRequested += (_, e) => e.Handled = true;
                 core.ProcessFailed += (_, e) =>

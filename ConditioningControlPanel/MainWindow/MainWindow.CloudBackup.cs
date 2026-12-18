@@ -269,7 +269,7 @@ namespace ConditioningControlPanel
                 if (info?.BackedUpAt != null)
                 {
                     var dateStr = info.BackedUpAt.Value.ToLocalTime().ToString("MMM d, yyyy h:mm tt");
-                    AppSettingsTab.TxtCloudBackupStatus.Text = Loc.GetF("label_last_backup_0_v_1", dateStr, info.AppVersion);
+                    AppSettingsTab.TxtCloudBackupStatus.Text = Loc.GetF("label_last_backup_0_v_1", dateStr, info.AppVersion ?? "");
                 }
                 else
                 {

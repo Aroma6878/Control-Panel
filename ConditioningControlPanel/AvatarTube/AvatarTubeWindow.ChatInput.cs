@@ -1148,7 +1148,7 @@ namespace ConditioningControlPanel
 
             var current = settings.AutonomyModeEnabled;
             settings.AutonomyModeEnabled = !current;
-            App.Settings.Save();
+            App.Settings!.Save();
 
             // Start/stop autonomy service
             if (!current)

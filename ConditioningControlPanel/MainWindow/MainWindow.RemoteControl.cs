@@ -93,7 +93,7 @@ namespace ConditioningControlPanel
                     // BUG-NV4FF6TPA7: an auth rejection is NOT a connectivity problem — telling
                     // the user to "check your internet connection" on a 401 sent them chasing
                     // their network when the fix was signing back into Patreon/Discord.
-                    if (App.RemoteControl?.LastStartFailedAuth == true)
+                    if (App.RemoteControl.LastStartFailedAuth == true)
                         ShowStyledDialog(Loc.Get("title_login_required"), Loc.Get("msg_remote_auth_error"), Loc.Get("btn_ok"), "");
                     else
                         ShowStyledDialog(Loc.Get("title_connection_error"), Loc.Get("msg_remote_connection_error"), Loc.Get("btn_ok"), "");
@@ -101,7 +101,7 @@ namespace ConditioningControlPanel
                 }
 
                 RemoteControlTab.TxtRemoteCode.Text = string.Join(" ", code.ToCharArray());
-                var pin = App.RemoteControl?.ConnectPin;
+                var pin = App.RemoteControl.ConnectPin;
                 RemoteControlTab.TxtRemotePin.Text = !string.IsNullOrEmpty(pin) ? $"PIN: {pin}" : "";
                 RemoteControlTab.TxtRemotePin.Visibility = !string.IsNullOrEmpty(pin)
                     ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
@@ -203,7 +203,7 @@ namespace ConditioningControlPanel
         internal async void CmbRemoteTier_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             if (_isLoading) return;
-            if (!App.RemoteControl?.IsActive == true) return;
+            if (!App.RemoteControl.IsActive == true) return;
 
             // If session is active and tier changed, restart with new tier
             var newTier = GetSelectedRemoteTier();
@@ -225,7 +225,7 @@ namespace ConditioningControlPanel
                 if (code != null)
                 {
                     RemoteControlTab.TxtRemoteCode.Text = string.Join(" ", code.ToCharArray());
-                    var reconnectPin = App.RemoteControl?.ConnectPin;
+                    var reconnectPin = App.RemoteControl.ConnectPin;
                     RemoteControlTab.TxtRemotePin.Text = !string.IsNullOrEmpty(reconnectPin) ? $"PIN: {reconnectPin}" : "";
                     RemoteControlTab.TxtRemotePin.Visibility = !string.IsNullOrEmpty(reconnectPin)
                         ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;

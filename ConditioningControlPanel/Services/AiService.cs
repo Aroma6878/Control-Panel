@@ -313,7 +313,7 @@ namespace ConditioningControlPanel.Services
             // The paths that never reach the wire at all — offline, no access, daily limit —
             // are not requests and stay silent.
             var meterStopwatch = System.Diagnostics.Stopwatch.StartNew();
-            var meterInputChars = (systemPrompt?.Length ?? 0) + (userInput?.Length ?? 0);
+            var meterInputChars = systemPrompt.Length + userInput.Length;
             void Meter(string outcome, int outputChars = 0) =>
                 AiMeter.Record(AiMeter.ProviderCloud, purpose, meterInputChars, outputChars,
                     meterStopwatch.ElapsedMilliseconds, outcome);
@@ -323,7 +323,7 @@ namespace ConditioningControlPanel.Services
             var guard = App.ModerationGuard;
             if (guard != null)
             {
-                var inputCheck = guard.CheckInput(userInput ?? string.Empty);
+                var inputCheck = guard.CheckInput(userInput);
                 if (!inputCheck.Allow && inputCheck.Category.HasValue)
                 {
                     App.ModerationLog?.Record(inputCheck.Category.Value, source: "input", modelHint: "cloud");
@@ -892,7 +892,7 @@ namespace ConditioningControlPanel.Services
             }
 
             Meter(AiMeter.OutcomeOk, raw.Length);
-            return new AiReplyResult(sanitized, IsAiGenerated: true, Refusal: null,
+            return new AiReplyResult(sanitized ?? string.Empty, IsAiGenerated: true, Refusal: null,
                 FinishReason: post.FinishReason, RequestId: post.RequestId);
         }
 

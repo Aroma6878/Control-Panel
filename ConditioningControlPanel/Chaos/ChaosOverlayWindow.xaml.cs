@@ -472,7 +472,7 @@ public partial class ChaosOverlayWindow : Window
         _revealTimer?.Stop();
         _autoResumeTimer?.Stop();
         // Mantras get the warm confirm; sins and skips have their own cues (service-side).
-        if (chosen != null && !chosen.Boon.IsCurse) ChaosSfx.PlayBoonPicked();
+        if (!chosen.Boon.IsCurse) ChaosSfx.PlayBoonPicked();
 
         foreach (var dc in _draftCards)
         {

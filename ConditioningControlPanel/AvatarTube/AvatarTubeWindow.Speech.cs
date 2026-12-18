@@ -189,7 +189,7 @@ namespace ConditioningControlPanel
 
             var (nextText, source, nextEmotionLineId, nextMood, nextUnprompted, nextCaller) = _speechQueue.Dequeue();
             App.Logger?.Debug("Dequeued speech ({Source}, line={LineId}, {Chars} chars)",
-                source, nextEmotionLineId ?? "-", (nextText ?? "").Length);
+                source, nextEmotionLineId ?? "-", nextText.Length);
 
             // Calculate how long since last speech ended (delay based on PREVIOUS speech properties)
             double timeSinceLastSpeech = (DateTime.Now - _lastSpeechEndTime).TotalSeconds;
@@ -2196,7 +2196,7 @@ namespace ConditioningControlPanel
                 App.Subliminal?.PlayTriggerAudio(trigger);
 
                 StartTypewriter(trigger, slow: true);
-                var plainText = MarkdownLinkRegex.Replace(trigger ?? "", "$1");
+                var plainText = MarkdownLinkRegex.Replace(trigger, "$1");
                 AdjustBubbleSize(plainText);
 
                 // Force layout update before showing to prevent flickering
@@ -3099,7 +3099,7 @@ namespace ConditioningControlPanel
         {
             StopTypewriter();
 
-            _typewriterFullText = fullText ?? string.Empty;
+            _typewriterFullText = fullText;
             _typewriterIndex = 0;
             var generation = ++_typewriterGeneration;
 

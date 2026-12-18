@@ -113,7 +113,7 @@ namespace ConditioningControlPanel.Services
                     try
                     {
                         Guid propBagIid = IID_IPropertyBag;
-                        moniker.BindToStorage(null, null, ref propBagIid, out propBagObj);
+                        moniker.BindToStorage(null!, null!, ref propBagIid, out propBagObj);
                         if (propBagObj is IPropertyBag pb)
                         {
                             object value = string.Empty;

@@ -1117,11 +1117,11 @@ namespace ConditioningControlPanel
                 if (message.Contains("audioSync"))
                 {
                     // Page messages carry the page title and video URL. Shape only.
-                    App.Logger?.Information("AudioSync message received ({Bytes} bytes)", message?.Length ?? 0);
+                    App.Logger?.Information("AudioSync message received ({Bytes} bytes)", message.Length);
                 }
                 else
                 {
-                    App.Logger?.Debug("Browser web message received ({Bytes} bytes)", message?.Length ?? 0);
+                    App.Logger?.Debug("Browser web message received ({Bytes} bytes)", message.Length);
                 }
 
                 // Force-exit our WPF "forced fullscreen" surface — sent by the
@@ -1566,7 +1566,7 @@ namespace ConditioningControlPanel
             {
                 if (isLoggedIn)
                 {
-                    DiscordTab.TxtDiscordTabStatus.Text = Loc.GetF("label_connected_as_0", App.Discord.Username);
+                    DiscordTab.TxtDiscordTabStatus.Text = Loc.GetF("label_connected_as_0", App.Discord.Username ?? "");
                     DiscordTab.TxtDiscordTabInfo.Text = Loc.Get("label_discord_account_linked");
                     DiscordTab.BtnDiscordTabLogin.Content = Loc.Get("btn_logout");
                 }
@@ -1717,7 +1717,7 @@ namespace ConditioningControlPanel
 
         private void ProfileDiscordHandle_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            var discordId = DiscordTab.TxtProfileDiscordId?.Text;
+            var discordId = DiscordTab.TxtProfileDiscordId.Text;
             if (!string.IsNullOrEmpty(discordId))
             {
                 try
@@ -2527,7 +2527,7 @@ namespace ConditioningControlPanel
         {
             try
             {
-                var lookup = await App.Leaderboard?.LookupUserAsync(displayName);
+                var lookup = await App.Leaderboard.LookupUserAsync(displayName);
                 if (lookup == null)
                 {
                     await Dispatcher.InvokeAsync(() => ResolveProfilePictureUnavailable(displayName));

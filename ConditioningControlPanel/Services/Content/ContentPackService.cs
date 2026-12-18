@@ -201,7 +201,7 @@ namespace ConditioningControlPanel.Services
                             continue; // Already properly registered
 
                         // Register the orphaned pack
-                        App.Settings.Current.InstalledPackIds ??= new List<string>();
+                        App.Settings!.Current!.InstalledPackIds ??= new List<string>();
                         App.Settings.Current.PackGuidMap ??= new Dictionary<string, string>();
                         App.Settings.Current.ActivePackIds ??= new List<string>();
 
@@ -230,7 +230,7 @@ namespace ConditioningControlPanel.Services
 
                 if (registeredCount > 0)
                 {
-                    App.Settings.Save();
+                    App.Settings!.Save();
                     App.Logger?.Information("Registered {Count} orphaned pack(s) found in {Path}", registeredCount, _packsFolder);
                 }
             }
@@ -563,7 +563,7 @@ namespace ConditioningControlPanel.Services
                 new DirectoryInfo(packFolder).Attributes |= FileAttributes.Hidden;
 
                 // Update settings
-                if (!App.Settings.Current.InstalledPackIds.Contains(pack.Id))
+                if (!App.Settings!.Current!.InstalledPackIds.Contains(pack.Id))
                 {
                     App.Settings.Current.InstalledPackIds.Add(pack.Id);
                 }

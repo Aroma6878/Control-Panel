@@ -94,7 +94,7 @@ namespace ConditioningControlPanel.Services.Season
                 r.Width = (int)Math.Min(pw - r.X, l.Width + 28);
                 r.Height = (int)Math.Min(ph - r.Y, Math.Min(l.Rh, 70) + 44);
                 if (r.Width < 4 || r.Height < 4) continue;
-                string name = (l.Key as FrameworkElement)?.Name;
+                string? name = (l.Key as FrameworkElement)?.Name;
                 if (string.IsNullOrEmpty(name)) name = l.Key?.GetType().Name ?? "edge";
                 Save(Zoom(new CroppedBitmap(plain, r)), $"{stem}-crop{n}-{name}.png");
                 Save(Zoom(new CroppedBitmap(lines, r)), $"{stem}-crop{n}-{name}-lines.png");

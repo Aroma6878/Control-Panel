@@ -191,7 +191,7 @@ public sealed class ChaosFlashOverlay : Window
             // render-thread deadlock trigger; it hides only after _hideGrace of quiet (an
             // Opacity-0 cleared surface doesn't redraw, so idling visible is ~free — while
             // hiding immediately made every wash pay a full-stage Show() hitch).
-            fade.Completed += (_, _) => { ClearImage(); _hideGrace.Stop(); _hideGrace.Start(); };
+            fade.Completed += (_, _) => { ClearImage(); _hideGrace!.Stop(); _hideGrace!.Start(); };
             BeginAnimation(OpacityProperty, fade);
         };
 

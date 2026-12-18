@@ -95,7 +95,7 @@ namespace ConditioningControlPanel.Services
             // Track whether we're in offline mode for skipping cloud features
             var inOfflineMode = isOfflineMode && hasOfflineUsername;
 
-            var settings = App.Settings.Current;
+            var settings = App.Settings!.Current;
 
             // Apply skill tree XP multiplier (sparkle boost, time bonuses, pink rush, etc.)
             // times the Cycle bonus — the lasting reward for having chosen "Descend again" at
@@ -294,7 +294,7 @@ namespace ConditioningControlPanel.Services
                 xpNeeded = GetXPForLevel(settings.PlayerLevel);
                 LevelUp?.Invoke(this, settings.PlayerLevel);
                 _ = App.Haptics?.LevelUpPatternAsync();
-                App.Logger.Information("Level up! Now level {Level}", settings.PlayerLevel);
+                App.Logger!.Information("Level up! Now level {Level}", settings.PlayerLevel);
 
                 // Check level-based achievements immediately on level up
                 App.Achievements?.CheckLevelAchievements(settings.PlayerLevel);

@@ -986,7 +986,7 @@ namespace ConditioningControlPanel
                     {
                         SyncFocusGazeToggle(false);
                         if (PlayTab.TxtPlayFocusGazeStatus != null)
-                            PlayTab.TxtPlayFocusGazeStatus.Text = Localization.Loc.GetF("label_focus_gaze_webcam_failed_format", App.Webcam?.State);
+                            PlayTab.TxtPlayFocusGazeStatus.Text = Localization.Loc.GetF("label_focus_gaze_webcam_failed_format", App.Webcam.State);
                         return;
                     }
                 }
@@ -1011,7 +1011,7 @@ namespace ConditioningControlPanel
                         if (App.Webcam?.Calibration == null)
                             PlayTab.TxtPlayFocusGazeStatus.Text = Localization.Loc.Get("label_focus_gaze_calibrate_first");
                         else
-                            PlayTab.TxtPlayFocusGazeStatus.Text = Localization.Loc.GetF("label_focus_gaze_webcam_failed_format", App.Webcam?.State);
+                            PlayTab.TxtPlayFocusGazeStatus.Text = Localization.Loc.GetF("label_focus_gaze_webcam_failed_format", App.Webcam.State);
                     }
                 }
             }

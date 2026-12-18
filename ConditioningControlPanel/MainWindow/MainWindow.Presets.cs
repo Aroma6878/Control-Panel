@@ -2112,7 +2112,7 @@ namespace ConditioningControlPanel
 
             var confirmed = ShowStyledDialog(
                 Loc.Get("title_stop_session_confirm"),
-                Loc.GetF("msg_stop_session_body", session?.Icon, session?.GetModeAwareName(),
+                Loc.GetF("msg_stop_session_body", session?.Icon ?? "", session?.GetModeAwareName() ?? "",
                     $"{((int)elapsed.TotalMinutes):D2}:{elapsed.Seconds:D2}",
                     $"{((int)remaining.TotalMinutes):D2}:{remaining.Seconds:D2}",
                     potentialXP, penaltyText),

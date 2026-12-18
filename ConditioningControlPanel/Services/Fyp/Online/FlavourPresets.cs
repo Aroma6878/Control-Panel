@@ -70,7 +70,7 @@ internal static class FlavourPresets
             foreach (var n in catalog)
             {
                 if (n?.Id == null || picked.Contains(n.Id)) continue;
-                var subs = n.Subs ?? Array.Empty<string>();
+                var subs = n.Subs;
                 int cover = subs.Count(s => left.Contains(s));
                 if (cover == 0) continue;
                 int foreign = subs.Count(s => !own.Contains(s));
@@ -84,7 +84,7 @@ internal static class FlavourPresets
             }
             if (best == null) break;
             picked.Add(best.Id);
-            foreach (var s in best.Subs) left.Remove(s);
+            foreach (var s in best!.Subs) left.Remove(s);
         }
 
         var custom = flavour.Subs.Where(s => left.Contains(s)).ToList();

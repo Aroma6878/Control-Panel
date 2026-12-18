@@ -197,7 +197,7 @@ namespace ConditioningControlPanel.Services.Quiz
                 _speechCts = cts;
                 _speechId = id;
             }
-            App.Logger?.Information("IntakeHostService: speech-start #{Id} ({Chars}-char target)", id, (phrase ?? "").Length);
+            App.Logger?.Information("IntakeHostService: speech-start #{Id} ({Chars}-char target)", id, phrase.Length);
             _ = Task.Run(() => RunSpeechLoopAsync(id, phrase, cts.Token));
         }
 

@@ -300,7 +300,7 @@ namespace ConditioningControlPanel.Services
                 return false;
             }
 
-            var settings = App.Settings?.Current;
+            var settings = App.Settings.Current;
             if (settings == null) return false;
 
             // CCBill AI Addendum: gate community/asset prompts that ship a SlutModePersonality
@@ -323,7 +323,7 @@ namespace ConditioningControlPanel.Services
             try
             {
                 var validator = App.PromptValidator;
-                if (validator != null && prompt.PromptSettings != null)
+                if (validator != null)
                 {
                     var ps = prompt.PromptSettings;
                     var fieldsToScan = new (string Name, string Text)[]
@@ -383,9 +383,9 @@ namespace ConditioningControlPanel.Services
             }
 
             // Apply the prompt settings
-            settings.CompanionPrompt = prompt.PromptSettings;
-            settings.CompanionPrompt.UseCustomPrompt = true;
-            settings.ActiveCommunityPromptId = promptId;
+            settings!.CompanionPrompt = prompt!.PromptSettings;
+            settings!.CompanionPrompt.UseCustomPrompt = true;
+            settings!.ActiveCommunityPromptId = promptId;
             App.Settings?.Save();
 
             prompt.IsActive = true;

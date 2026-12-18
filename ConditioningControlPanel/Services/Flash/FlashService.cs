@@ -1549,7 +1549,7 @@ namespace ConditioningControlPanel.Services
                     // Audio ducking
                     if (settings.AudioDuckingEnabled)
                     {
-                        App.Audio.Duck(settings.DuckingLevel);
+                        App.Audio?.Duck(settings.DuckingLevel);
                         var duckGen = App.Audio?.DuckGeneration ?? -1;
 
                         // Schedule unduck (#1107: never cancellable - see ScheduleUnduck)
@@ -2089,7 +2089,7 @@ namespace ConditioningControlPanel.Services
                 {
                     // Size the root to the (possibly glow-expanded) bookkeeping rect; the glow
                     // border's own Padding re-insets the image, matching per-window layout.
-                    content.Width = window.Width;
+                    content!.Width = window.Width;
                     content.Height = window.Height;
                     content.Opacity = 0;
                     content.IsHitTestVisible = false;
@@ -2120,7 +2120,7 @@ namespace ConditioningControlPanel.Services
                     // (the content's centre == the shell's centre == the intended image centre).
                     if (shellW > trueW || shellH > trueH)
                     {
-                        content.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
+                        content!.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
                         content.VerticalAlignment = System.Windows.VerticalAlignment.Center;
                         content = new Grid
                         {

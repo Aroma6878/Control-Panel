@@ -734,7 +734,7 @@ namespace ConditioningControlPanel
         /// terminal DialogResult — true when calibration was accepted, false
         /// when cancelled.
         /// </summary>
-        public static bool? ShowDialogWithRecalibrate(System.Windows.Window owner)
+        public static bool? ShowDialogWithRecalibrate(System.Windows.Window? owner)
         {
             bool? final;
             while (true)
@@ -1308,8 +1308,8 @@ namespace ConditioningControlPanel
                 var residualsX = new double[n];
                 for (int i = 0; i < n; i++)
                 {
-                    var ex = DotProduct(coeffsX, designX[i]) - targetsX[i];
-                    var ey = DotProduct(coeffsY, designY[i]) - targetsY[i];
+                    var ex = DotProduct(coeffsX!, designX[i]) - targetsX[i];
+                    var ey = DotProduct(coeffsY!, designY[i]) - targetsY[i];
                     residualsX[i] = ex;
                     residualsY[i] = ey;
                     if (w[i] <= 0) continue; // dropped outlier — exclude from rms/max
@@ -1348,7 +1348,7 @@ namespace ConditioningControlPanel
                     "WebcamCalibration: polynomial fit n={N} used={Used} dropped={Dropped} λ={L:E2} | rms_x={Rx:F1} rms_y={Ry:F1} | max_x={Mx:F1}@{Wx} max_y={My:F1}@{Wy}{Rows} (DIPs)",
                     n, used, droppedStr, lambda, rmsX, rmsY, maxX, worstIdxX, maxY, worstIdxY, rowSummary);
 
-                return new PolynomialFitData { X = coeffsX, Y = coeffsY };
+                return new PolynomialFitData { X = coeffsX!, Y = coeffsY! };
             }
             catch (Exception ex)
             {
@@ -1788,7 +1788,7 @@ namespace ConditioningControlPanel
                         recentSamples.Enqueue((now, raw));
                         while (recentSamples.Count > 0 && (now - recentSamples.Peek().At).TotalMilliseconds > 2000)
                             recentSamples.Dequeue();
-                        avgWindow.Enqueue(gaze.Value);
+                        avgWindow.Enqueue(gaze!.Value);
                         while (avgWindow.Count > BubbleAvgWindowSamples) avgWindow.Dequeue();
                     }
 

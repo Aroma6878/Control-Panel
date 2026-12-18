@@ -622,7 +622,7 @@ namespace ConditioningControlPanel.Services
                     // Fine-grained cluster/app classification for the awareness-gated bark rules. Only the
                     // resolved ids are surfaced — the raw title is never stored (privacy, as elsewhere here).
                     var (appCluster, appId) = AppClusterMap.Classify(windowTitle);
-                    SetActivity(category, detectedName, serviceName, pageTitle, appCluster, appId);
+                    SetActivity(category, detectedName, serviceName, pageTitle, appCluster ?? "", appId ?? "");
                 }
             }
             catch (Exception ex)

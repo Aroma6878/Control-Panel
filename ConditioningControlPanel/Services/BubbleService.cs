@@ -2329,7 +2329,7 @@ public partial class BubbleService : IDisposable
 
             if (File.Exists(popPath))
             {
-                var masterVolume = App.Settings.Current.MasterVolume / 100f;
+                var masterVolume = App.Settings!.Current!.MasterVolume / 100f;
                 var bubblesVolume = App.Settings.Current.BubblesVolume / 100f;
                 var volume = (float)Math.Pow(masterVolume * bubblesVolume, 1.5) * volumeMult;
 
@@ -5722,8 +5722,8 @@ internal partial class Bubble
             // leaving it on a recycled pooled window would root this dead bubble forever.
             if (_winClickHandler != null)
             {
-                try { _window.MouseLeftButtonDown -= _winClickHandler; } catch (Exception ex) { Diag.Swallowed(ex); }
-                try { _window.MouseRightButtonDown -= _winClickHandler; } catch (Exception ex) { Diag.Swallowed(ex); }
+                try { _window!.MouseLeftButtonDown -= _winClickHandler; } catch (Exception ex) { Diag.Swallowed(ex); }
+                try { _window!.MouseRightButtonDown -= _winClickHandler; } catch (Exception ex) { Diag.Swallowed(ex); }
                 _winClickHandler = null;
             }
             _grid.Children.Clear();

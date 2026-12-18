@@ -874,7 +874,7 @@ namespace ConditioningControlPanel.Services
             {
                 var t = triggers[i];
                 if (t?.Id?.StartsWith("preset:", StringComparison.Ordinal) != true)
-                    yield return t;
+                    yield return t!;
             }
         }
 
@@ -1687,7 +1687,7 @@ namespace ConditioningControlPanel.Services
                         if (hasMatched && hlEnabled)
                         {
                             Application.Current?.Dispatcher?.Invoke(() =>
-                                App.KeywordHighlight?.ShowHighlight(matchedWords));
+                                App.KeywordHighlight?.ShowHighlight(matchedWords!));
                         }
                     }
                     return 0;

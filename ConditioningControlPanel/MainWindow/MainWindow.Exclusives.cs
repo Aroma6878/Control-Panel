@@ -423,7 +423,7 @@ namespace ConditioningControlPanel
         /// </summary>
         private void ArrangeVaultShelf()
         {
-            var shelf = VaultView?.ExclusivesShelf;
+            var shelf = VaultView.ExclusivesShelf;
             if (shelf == null || VaultView.PlansMode) return;
             try
             {

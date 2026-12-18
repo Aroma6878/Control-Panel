@@ -130,7 +130,7 @@ namespace ConditioningControlPanel
         {
             if (_isLoading) return;
 
-            var settings = App.Settings?.Current;
+            var settings = App.Settings.Current;
             if (settings == null) return;
 
             var isCurrentlyEnabled = settings.AutonomyModeEnabled;

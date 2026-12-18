@@ -164,7 +164,7 @@ namespace ConditioningControlPanel.Services
             AllSessions.Add(updatedSession);
 
             // Let the UI decide what to do
-            SessionRemoved?.Invoke(existingSession);
+            SessionRemoved?.Invoke(existingSession!);
             SessionAdded?.Invoke(updatedSession);
         }
 

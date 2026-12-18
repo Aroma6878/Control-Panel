@@ -135,12 +135,12 @@ namespace ConditioningControlPanel.Services
                 // "Loop short videos": the page replays up to this; meta turns it into a pass count.
                 var keepShort = LoopShortClipApplies(path);
                 _browserLoopUntilMs = Video.VideoMinLoop.PageLoopUntilMs(keepShort,
-                    App.Settings?.Current?.VideoMinDurationSeconds ?? 0);
+                    App.Settings.Current.VideoMinDurationSeconds);
                 // "Fill the minimum with other videos": the page plays these after the first clip,
                 // in order, until the minimum has played. None (a pool of one) = the loop above.
                 var fillUrls = new List<string>();
                 _fillSeconds = 0;
-                if (keepShort && App.Settings?.Current?.MandatoryVideoFillShortWithOthers == true)
+                if (keepShort && App.Settings.Current.MandatoryVideoFillShortWithOthers)
                 {
                     foreach (var f in PlanFillClips(path))
                     {
@@ -163,7 +163,7 @@ namespace ConditioningControlPanel.Services
                     FloatingBounds = IsFloating ? _floatBounds : null,
                     Volume = GetEffectiveVolume() / 100.0,
                     Muted = GetEffectiveVolume() <= 0,
-                    BlurBackground = App.Settings?.Current?.VideoBlurredBackgroundEnabled == true,
+                    BlurBackground = App.Settings.Current.VideoBlurredBackgroundEnabled,
                     // Parity with the LibVLC video windows, which do NOT hide the pointer: a video
                     // that swallows the cursor while the rest of the app still shows one reads as a
                     // frozen machine, and attention targets are clicked over this surface.

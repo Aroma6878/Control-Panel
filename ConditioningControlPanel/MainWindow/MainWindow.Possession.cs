@@ -402,7 +402,7 @@ namespace ConditioningControlPanel
                 for (int i = 0; i < count; i++)
                 {
                     var child = VisualTreeHelper.GetChild(node, i);
-                    var h = unchecked(pathHash * 31 + i * 7 + (child?.GetType().Name.Length ?? 0));
+                    var h = unchecked(pathHash * 31 + i * 7 + child.GetType().Name.Length);
                     var r = WalkPossession(child, into, labels, depth + 1, h);
                     if (r.Interactive) below = below with { Interactive = true };
                     if (r.Card) below = below with { Card = true };

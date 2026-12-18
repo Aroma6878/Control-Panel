@@ -419,7 +419,7 @@ namespace ConditioningControlPanel
             // uninstalling a preset pack never pollutes it.
             foreach (var trigger in triggers)
             {
-                if (trigger?.Id?.StartsWith("preset:", StringComparison.Ordinal) == true) continue;
+                if (trigger.Id.StartsWith("preset:", StringComparison.Ordinal)) continue;
                 var row = CreateKeywordTriggerRow(trigger);
                 AwarenessTab.KeywordTriggerListPanel.Children.Add(row);
             }

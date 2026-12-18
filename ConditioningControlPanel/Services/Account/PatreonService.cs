@@ -975,7 +975,7 @@ namespace ConditioningControlPanel.Services
             App.Logger?.Information("Attempting to migrate local display name to server ({Chars} chars)", DisplayName?.Length ?? 0);
 
             // Check if the name is available
-            var checkResult = await CheckDisplayNameAvailableAsync(DisplayName);
+            var checkResult = await CheckDisplayNameAvailableAsync(DisplayName!);
             if (!checkResult.Available)
             {
                 App.Logger?.Warning("Migration failed - display name is already taken ({Chars} chars)", DisplayName?.Length ?? 0);
@@ -992,7 +992,7 @@ namespace ConditioningControlPanel.Services
             }
 
             // Name is available - sync to server
-            await SaveDisplayNameToServerAsync(DisplayName);
+            await SaveDisplayNameToServerAsync(DisplayName!);
             NeedsDisplayNameMigration = false;
             App.Logger?.Information("Successfully migrated display name to server");
             return (true, null);

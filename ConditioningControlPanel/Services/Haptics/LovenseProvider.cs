@@ -94,7 +94,7 @@ namespace ConditioningControlPanel.Services.Haptics
                 // The GetToys body carries the toy nicknames the user typed and the LAN address
                 // of their phone. Shape only.
                 App.Logger?.Information("Lovense GetToys response ({Bytes} bytes)", content?.Length ?? 0);
-                using var doc = JsonDocument.Parse(content);
+                using var doc = JsonDocument.Parse(content ?? "");
                 var root = doc.RootElement;
 
                 // Lovense Remote returns toys as a JSON string inside data.toys

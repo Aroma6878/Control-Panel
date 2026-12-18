@@ -124,7 +124,7 @@ namespace ConditioningControlPanel
             }
 
             // Startup video display (one rule with the General page, ccp-bugs #1821)
-            AppSettingsTab.TxtStartupVideo.Text =
+            AppSettingsTab!.TxtStartupVideo.Text =
                 Views.Controls.AppSettingsSections.GeneralSettingsSection.StartupVideoText(s.StartupVideoPath);
 
             // Audio (Phase 2: owned by the Settings door — AppSettingsTab/AudioSettingsSection)
@@ -335,7 +335,7 @@ namespace ConditioningControlPanel
             if (AppSettingsTab?.ChkEnableDeeper != null) s.EnableDeeper = AppSettingsTab.ChkEnableDeeper.IsChecked ?? true;
 
             // Audio (Settings door)
-            s.MasterVolume = (int)AppSettingsTab.SliderMaster.Value;
+            s.MasterVolume = (int)AppSettingsTab!.SliderMaster.Value;
             s.AudioDuckingEnabled = AppSettingsTab.ChkAudioDuck.IsChecked ?? true;
             s.DuckingLevel = (int)AppSettingsTab.SliderDuck.Value;
             s.ExcludeBambiCloudFromDucking = AppSettingsTab.ChkExcludeBambiCloudDucking.IsChecked ?? true;

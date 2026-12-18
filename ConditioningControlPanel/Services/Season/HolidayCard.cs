@@ -111,7 +111,7 @@ namespace ConditioningControlPanel.Services.Season
             {
                 _timer = new DispatcherTimer(DispatcherPriority.Normal, panel.Dispatcher) { Interval = TimeSpan.FromSeconds(2.5) };
                 _timer.Tick += (_, _) => { _timer?.Stop(); Offer(panel); };
-                void Arm() { if (!_offered && panel.IsVisible) { _timer.Stop(); _timer.Start(); } }
+                void Arm() { if (!_offered && panel.IsVisible) { _timer!.Stop(); _timer!.Start(); } }
                 panel.IsVisibleChanged += (_, _) => Arm();
                 panel.Loaded += (_, _) => Arm();
                 WinterSeason.Changed += () => panel.Dispatcher.BeginInvoke(new Action(Arm));

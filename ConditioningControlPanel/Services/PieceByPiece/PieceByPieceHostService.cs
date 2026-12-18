@@ -817,7 +817,7 @@ internal static partial class PieceByPieceHostService
         try
         {
             static IEnumerable<string>? Names(string? dir)
-                => !string.IsNullOrEmpty(dir) && Directory.Exists(dir) ? Directory.GetFiles(dir).Select(Path.GetFileName)! : null;
+                => !string.IsNullOrEmpty(dir) && Directory.Exists(dir) ? Directory.GetFiles(dir).Select(f => Path.GetFileName(f)!) : null;
             var folders = WhisperFolders();
             bool subAudio = App.Settings?.Current?.SubAudioAudible == true
                             && ModAudioPolicy.UsesSharedSubAudio(App.Mods?.ActiveModId);

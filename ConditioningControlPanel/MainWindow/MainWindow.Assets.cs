@@ -77,7 +77,7 @@ namespace ConditioningControlPanel
             try
             {
                 // Fetch packs from server (with fallback to built-in)
-                var packs = await App.ContentPacks?.GetAvailablePacksAsync() ?? new List<ContentPack>();
+                var packs = await App.ContentPacks.GetAvailablePacksAsync();
 
                 // Set static preview images for original packs (always use embedded resources)
                 foreach (var pack in packs)

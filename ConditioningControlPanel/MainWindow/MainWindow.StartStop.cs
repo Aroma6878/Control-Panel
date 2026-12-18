@@ -62,7 +62,7 @@ namespace ConditioningControlPanel
                     var remaining = _sessionEngine.RemainingTime;
 
                     // Apply level-based XP multiplier
-                    var level = App.Settings?.Current?.PlayerLevel ?? 1;
+                    var level = App.Settings.Current.PlayerLevel;
                     var multiplier = App.Progression?.GetSessionXPMultiplier(level) ?? 1.0;
                     var potentialXP = (int)Math.Round((session?.BonusXP ?? 0) * multiplier);
 

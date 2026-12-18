@@ -358,7 +358,7 @@ CRITICAL: Do NOT mention any specific video names. Only give generic ""go browse
         internal static IReadOnlyList<(string Name, string Url)> ContentCatalogue => CatalogueSnapshot.Value;
 
         private static readonly Lazy<IReadOnlyList<(string Name, string Url)>> CatalogueSnapshot =
-            new(() => StableBuilder._clickableContent.Select(c => (c.Name, c.Url)).ToList());
+            new(() => StableBuilder!._clickableContent.Select(c => (c.Name, c.Url)).ToList());
 
         /// <summary>
         /// Default hypnotube link URLs for the Sissy Hypno content mode, comma-separated.
@@ -1049,7 +1049,7 @@ Example responses with REAL video names:
             }
 
             // Add context reactions
-            if (!string.IsNullOrWhiteSpace(settings.ContextReactions))
+            if (!string.IsNullOrWhiteSpace(settings!.ContextReactions))
             {
                 sb.AppendLine("--- SCREEN AWARENESS PROTOCOLS ---");
                 sb.AppendLine(settings.ContextReactions);

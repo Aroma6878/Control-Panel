@@ -65,29 +65,30 @@ namespace ConditioningControlPanel
         /// call from the avatar thread.</summary>
         internal void CaptureParentGeom()
         {
-            var pd = _parentWindow?.Dispatcher;
-            if (pd == null || pd.HasShutdownStarted) return;
+            var pw = _parentWindow;
+            var pd = pw?.Dispatcher;
+            if (pw == null || pd == null || pd.HasShutdownStarted) return;
             if (!pd.CheckAccess()) { pd.BeginInvoke(new Action(CaptureParentGeom)); return; }
             try
             {
-                _parentGeom = new ParentGeom(_parentWindow.Left, _parentWindow.Top,
-                    _parentWindow.ActualWidth, _parentWindow.ActualHeight,
-                    _parentWindow.WindowState == WindowState.Minimized,
-                    _parentWindow.IsVisible);
+                _parentGeom = new ParentGeom(pw.Left, pw.Top,
+                    pw.ActualWidth, pw.ActualHeight,
+                    pw.WindowState == WindowState.Minimized,
+                    pw.IsVisible);
                 try
                 {
-                    var ps = PresentationSource.FromVisual(_parentWindow);
+                    var ps = PresentationSource.FromVisual(pw);
                     double pdpi = ps?.CompositionTarget?.TransformToDevice.M11 ?? 1.0;
-                    double minW = double.IsFinite(_parentWindow.MinWidth) ? _parentWindow.MinWidth : 0;
+                    double minW = double.IsFinite(pw.MinWidth) ? pw.MinWidth : 0;
                     _parentMinWidthPx = Math.Max(0, minW * (pdpi > 0 ? pdpi : 1.0));
-                    _parentMaximized = _parentWindow.WindowState == WindowState.Maximized;
+                    _parentMaximized = pw.WindowState == WindowState.Maximized;
                 }
                 catch { }
                 // Seed the parent HWND here (on the parent's own thread) so ApplyNativeOwner
                 // never has to touch WindowInteropHelper from the avatar thread.
                 if (_parentHandle == IntPtr.Zero)
                 {
-                    var h = new System.Windows.Interop.WindowInteropHelper(_parentWindow).Handle;
+                    var h = new System.Windows.Interop.WindowInteropHelper(pw).Handle;
                     if (h != IntPtr.Zero) _parentHandle = h;
                 }
             }
