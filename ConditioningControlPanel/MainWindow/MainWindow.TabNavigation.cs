@@ -500,7 +500,7 @@ namespace ConditioningControlPanel
                     break;
 
                 case "programs":
-                    ProgramsTab.Visibility = Visibility.Visible;
+                    ProgramsTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(ProgramsTab);
                     RefreshProgramsUI();
 
@@ -585,7 +585,7 @@ namespace ConditioningControlPanel
                 // of their own. Same body as "play", then a scroll to the zone after layout.
                 case "playsessions":
                 case "playeyes":
-                    PlayTab.Visibility = Visibility.Visible;
+                    PlayTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(PlayTab);
                     // Phase 5: SyncLabEffectPermsUI() used to be called here because the AI
                     // effect-permission grid was on this tab while its only sync ran on the
@@ -666,7 +666,7 @@ namespace ConditioningControlPanel
                     break;
 
                 case "remotecontrol":
-                    RemoteControlTab.Visibility = Visibility.Visible;
+                    RemoteControlTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(RemoteControlTab);
                     UpdateRemoteControlUI();
                     break;
@@ -681,7 +681,7 @@ namespace ConditioningControlPanel
                     break;
 
                 case "bambitakeover":
-                    BambiTakeoverTab.Visibility = Visibility.Visible;
+                    BambiTakeoverTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(BambiTakeoverTab);
                     UpdatePatreonUI();
                     break;
@@ -692,7 +692,7 @@ namespace ConditioningControlPanel
                 // registered for this key and none may be (PLAN §2.7) - SwitchTabFx("studio")
                 // above therefore parks all five existing ones for free.
                 case "studio":
-                    StudioTab.Visibility = Visibility.Visible;
+                    StudioTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(StudioTab);
                     StudioTab.OnTabShown();
                     // The rack hosts the real dose dials now, so the session feature lock has to
@@ -719,7 +719,7 @@ namespace ConditioningControlPanel
                 // with the incoming key, which is still "haptics" on this path, so all three of
                 // the mod's haptics rules (and any third-party .ccpmod's) keep matching.
                 case "haptics":
-                    StudioTab.Visibility = Visibility.Visible;
+                    StudioTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(StudioTab);
                     StudioTab.FocusRackEntry("haptics");
                     RefreshSessionFeatureLock();
@@ -729,7 +729,7 @@ namespace ConditioningControlPanel
 
                 // Nav rework zone pill "Scheduler & Ramp": the Studio rack's scheduler module.
                 case "ramp":
-                    StudioTab.Visibility = Visibility.Visible;
+                    StudioTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(StudioTab);
                     StudioTab.FocusRackEntry("scheduler");
                     RefreshSessionFeatureLock();
@@ -737,7 +737,7 @@ namespace ConditioningControlPanel
                     break;
 
                 case "lockdown":
-                    LockdownTab.Visibility = Visibility.Visible;
+                    LockdownTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(LockdownTab);
                     StartLockdownPulse();
                     // Through the rule: a plain RefreshPremiumGate here re-drew the veil over a
@@ -747,28 +747,28 @@ namespace ConditioningControlPanel
                     break;
 
                 case "blinktrainer":
-                    BlinkTrainerTab.Visibility = Visibility.Visible;
+                    BlinkTrainerTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(BlinkTrainerTab);
                     RefreshBlinkTrainerTab();
                     MaybeShowFeatureIntro("blinktrainer");
                     break;
 
                 case "shelistening":
-                    SheListeningTab.Visibility = Visibility.Visible;
+                    SheListeningTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(SheListeningTab);
                     RefreshSheListeningTab();
                     MaybeShowFeatureIntro("shelistening");
                     break;
 
                 case "gradedintake":
-                    GradedIntakeTab.Visibility = Visibility.Visible;
+                    GradedIntakeTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(GradedIntakeTab);
                     RefreshGradedIntakeGate();
                     RefreshPastQuizzes();
                     break;
 
                 case "appsettings":
-                    AppSettingsTab.Visibility = Visibility.Visible;
+                    AppSettingsTab!.Visibility = Visibility.Visible;
                     AnimateTabIn(AppSettingsTab);
                     // Sections that have to re-read live state (device lists, login cards,
                     // update status) get their seam here. Sections that only bind settings
