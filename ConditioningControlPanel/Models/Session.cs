@@ -676,11 +676,11 @@ Your only purpose is to sit prettily and let the pink fog consume you. And remem
                 interactiveFeatures.Add(Loc.GetF("session_feature_bubbles", mode));
             }
             if (Settings.MandatoryVideosEnabled)
-                interactiveFeatures.Add(Loc.GetF("session_feature_videos", Settings.VideosPerHour));
+                interactiveFeatures.Add(Loc.GetF("session_feature_videos", Settings.VideosPerHour!));
             if (Settings.LockCardEnabled)
-                interactiveFeatures.Add(Loc.GetF("session_feature_lock_cards", Settings.LockCardFrequency));
+                interactiveFeatures.Add(Loc.GetF("session_feature_lock_cards", Settings.LockCardFrequency!));
             if (Settings.BubbleCountEnabled)
-                interactiveFeatures.Add(Loc.GetF("session_feature_bubble_count", Settings.BubbleCountFrequency));
+                interactiveFeatures.Add(Loc.GetF("session_feature_bubble_count", Settings.BubbleCountFrequency!));
 
             if (interactiveFeatures.Count > 0)
                 lines.Add(Loc.Get("session_feature_label_interactive") + string.Join(", ", interactiveFeatures));
@@ -789,7 +789,7 @@ Your only purpose is to sit prettily and let the pink fog consume you. And remem
 
             if (Settings.MandatoryVideosEnabled)
             {
-                parts.Add(Loc.GetF("session_spoiler_mandatory_videos", Settings.VideosPerHour));
+                parts.Add(Loc.GetF("session_spoiler_mandatory_videos", Settings.VideosPerHour!));
             }
 
             if (Settings.LockCardEnabled)
@@ -798,12 +798,12 @@ Your only purpose is to sit prettily and let the pink fog consume you. And remem
                 var phraseString = phrases != null && phrases.Any()
                     ? Loc.GetF("session_spoiler_using_phrases", string.Join("\", \"", phrases))
                     : Loc.Get("session_spoiler_uses_global_phrase_pool");
-                parts.Add(Loc.GetF("session_spoiler_lock_cards", Settings.LockCardFrequency, phraseString));
+                parts.Add(Loc.GetF("session_spoiler_lock_cards", Settings.LockCardFrequency!, phraseString));
             }
 
             if (Settings.BubbleCountEnabled)
             {
-                parts.Add(Loc.GetF("session_spoiler_bubble_count_game", Settings.BubbleCountFrequency));
+                parts.Add(Loc.GetF("session_spoiler_bubble_count_game", Settings.BubbleCountFrequency!));
             }
 
             if (parts.Count == 0) return Loc.Get("session_spoiler_interactive_none");
