@@ -2199,7 +2199,7 @@ namespace ConditioningControlPanel
             ActivityTracker = new ActivityTracker();
 
             // Initialize companion leveling system (v5.3) - migrate existing users if needed
-            CompanionService.MigrateFromLegacy(Settings.Current);
+            CompanionService.MigrateFromLegacy(Settings!.Current!);
             Companion = new CompanionService();
             CommunityPrompts = new CommunityPromptService();
 
@@ -2609,7 +2609,7 @@ namespace ConditioningControlPanel
             DescentShow = new Services.Descent.DescentShowDirector();
             DescentShow.Arm();
             Leaderboard = new LeaderboardService();
-            Haptics = new HapticService(Settings.Current.Haptics);
+            Haptics = new HapticService(Settings!.Current!.Haptics);
             AudioSync = new AudioSyncService(Haptics, Settings.Current.Haptics.AudioSync);
             KeywordTriggers = new KeywordTriggerService();
             KeywordPresets = new KeywordTriggerPresetService();
@@ -2665,7 +2665,7 @@ namespace ConditioningControlPanel
             // value, which means every v6.6.3 upgrader with AutoConnect on would silently bring up
             // three virtual toys and a stream of pink toasts at each launch. Only a REAL provider
             // justifies auto-connecting; Lovense and/or Buttplug still work in any combination.
-            if (Settings.Current.Haptics.AutoConnect && HasRealHapticProviderEnabled())
+            if (Settings!.Current.Haptics.AutoConnect && HasRealHapticProviderEnabled())
             {
                 _ = AutoConnectHapticsAsync();
             }
@@ -2975,7 +2975,7 @@ namespace ConditioningControlPanel
             BugReport = new BugReportService();
 
             // Wire up achievement popup BEFORE checking any achievements
-            Achievements.AchievementUnlocked += OnAchievementUnlocked;
+            Achievements!.AchievementUnlocked += OnAchievementUnlocked;
             
             // Both checks below REPAIR unlocks the user already earned - they reconstruct them from
             // state that outlived achievements.json (PlayerLevel and the launch streak both live in
@@ -2998,8 +2998,8 @@ namespace ConditioningControlPanel
             Achievements.SuppressPopups = true;
             try
             {
-                Achievements.CheckLevelAchievements(Settings.Current.PlayerLevel);
-                Logger.Information("Checked level achievements for level {Level} (retroactive, popups suppressed)", Settings.Current.PlayerLevel);
+                Achievements.CheckLevelAchievements(Settings!.Current.PlayerLevel);
+                Logger!.Information("Checked level achievements for level {Level} (retroactive, popups suppressed)", Settings.Current.PlayerLevel);
 
                 // Check daily maintenance achievement (7 days streak)
                 Achievements.CheckDailyMaintenance();
